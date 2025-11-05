@@ -15,3 +15,13 @@ body{
     background-size: cover;
     background-repeat: no-repeat;
 }
+
+#to_do{
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: #10101d;
+        padding: 18px;
+        border-radius: 8px;
+        width: 430px;
+}
