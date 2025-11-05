@@ -97,11 +97,28 @@ body {
     width: 100%;
 }
 
-.task .task-actions{
+.task .task-actions {
     display: flex;
     gap: 10px;
 }
 
+.action-button {
+    font-size: 16px;
+}
+
+.action-button.edit-button {
+    color: #6cbb9c;
+}
+.action-button.delete-button {
+    color: #ee9ca7;
+}
+
 .hidden {
     display: none;
+}
+
+@media screen and (max-width: 600px){
+    #to_do{
+        width: 300px;
+    }
 }
