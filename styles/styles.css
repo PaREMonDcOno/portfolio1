@@ -10,7 +10,7 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 100vh;
+    min-height: 100vh;
     background-image: url('../src/img/—Pngtree—lofi\ empty\ interior\ with\ desk_15888133.jpg');
     background-size: cover;
     background-repeat: no-repeat;
