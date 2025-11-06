@@ -80,6 +80,10 @@ body {
 .task .progress {
     margin-right: 10px;
 }
+.task .progress.done + .task-description{
+    text-decoration: line-through;
+    color: #e5f9ffa7;
+}
 
 .task {
     display: flex;
