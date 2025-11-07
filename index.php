@@ -1,4 +1,10 @@
-<!DOCTYPE html>
+<?php
+require_once('database/conn.php');
+
+$tasks = [];
+
+$sql = $;
+?><!DOCTYPE html>
 <html lang="en">
 
 <head>

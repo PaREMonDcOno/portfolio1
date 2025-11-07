@@ -1,9 +1,0 @@
-CREATE DATABASE to_do;
-
-USE to_do;
-
-CREATE TABLE tbtask (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    description VARCHAR(50) NOT NULL,
-    completed BOOLEAN DEFAULT FALSE
-);
