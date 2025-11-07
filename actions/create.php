@@ -14,3 +14,4 @@ if ($description) {
      header('location: ../index.php');
     exit;
 }
+?>

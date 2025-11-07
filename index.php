@@ -63,7 +63,7 @@ if ($pdo) {
                 </div>
 
                 <div class="task-actions">
-                    <a href="" class="action-button delete-button">
+                    <a href="actions/delete.php?id=<?=$task['id'] ?>" class="action-button delete-button">
                         <i class="fa-solid fa-trash-can"></i>
                     </a>
                 </div>
