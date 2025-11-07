@@ -1,16 +1,19 @@
 <?php
-$hostname = 'localhost';
-$database = 'to_do';  // Corrigido
-$username = 'postgres';
-$password = '12345678';
+$hostname = 'localhost';  // Endereço do servidor
+$database = 'to_do';  // Nome do banco de dados
+$username = 'root';  // Usuário do MySQL (geralmente é 'root' no ambiente local)
+$password = '12345678';  // Senha do MySQL (geralmente está vazio no ambiente local)
 
 try {
-    // Corrigido o nome da variável
-    $pdo = new PDO("pgsql:host=$hostname;dbname=$database", $username, $password); 
-    // Definindo o modo de erro para exceção
+    // Conexão com o banco de dados MySQL usando PDO
+    $pdo = new PDO("mysql:host=$hostname;dbname=$database", $username, $password); 
+    
+    // Definir o modo de erro para exceção
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "Conexão bem-sucedida!";
+    
+    
 } catch (PDOException $e) {
+    // Exibe a mensagem de erro, caso haja
     echo "ERRO: " . $e->getMessage();
 }
 ?>

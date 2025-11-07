@@ -1,21 +1,23 @@
-<?php
+ <?php
 require_once('database/conn.php');  // Incluindo o arquivo de conexão
+$tasks = [];  // Inicializa a variável $tasks
 
 // Verificar se a conexão foi bem-sucedida
 if ($pdo) {
-    $task = [];  // Inicializa a variável $task
+    
     try {
         // Executa a consulta
-        $sql = $pdo->query("SELECT * FROM task");
+        $sql = $pdo->query("SELECT * FROM tbtask");
 
         // Verifica se a consulta retornou resultados
         if ($sql->rowCount() > 0) {
-            // Armazena os resultados em $task
-            $task = $sql->fetchAll(PDO::FETCH_ASSOC);
+            // Armazena os resultados em $tasks
+            $tasks = $sql->fetchAll(PDO::FETCH_ASSOC);
         } else {
             echo "Nenhuma tarefa encontrada.";
         }
     } catch (PDOException $e) {
+        // Exibe o erro ao executar a consulta
         echo "Erro ao executar a consulta: " . $e->getMessage();
     }
 } else {
@@ -49,14 +51,8 @@ if ($pdo) {
         <div id="tasks">
             <?php foreach($tasks as $task):  ?>
             <div class="task">
-                <input type="checkbox" 
-                name="progress" 
-                class="progress">
-                <p class="task-description"
-                <?= $task['completed'] ? 'checked' : '' ?>
-                >
-                    <?= $task['description'] ?>
-                </p>
+             <input type="checkbox" name="progress" class="progress" <?= $task['completed'] ? 'checked' : '' ?>>
+
 
                 <div class="task-actions">
                     <a class="action-button edit-button">
