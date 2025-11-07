@@ -1,9 +1,26 @@
 <?php
-require_once('database/conn.php');
+require_once('database/conn.php');  // Incluindo o arquivo de conexão
 
-$tasks = [];
+// Verificar se a conexão foi bem-sucedida
+if ($pdo) {
+    $task = [];  // Inicializa a variável $task
+    try {
+        // Executa a consulta
+        $sql = $pdo->query("SELECT * FROM task");
 
-$sql = $;
+        // Verifica se a consulta retornou resultados
+        if ($sql->rowCount() > 0) {
+            // Armazena os resultados em $task
+            $task = $sql->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+            echo "Nenhuma tarefa encontrada.";
+        }
+    } catch (PDOException $e) {
+        echo "Erro ao executar a consulta: " . $e->getMessage();
+    }
+} else {
+    echo "Erro na conexão com o banco de dados.";
+}
 ?><!DOCTYPE html>
 <html lang="en">
 
@@ -30,10 +47,15 @@ $sql = $;
 
 
         <div id="tasks">
+            <?php foreach($tasks as $task):  ?>
             <div class="task">
-                <input type="checkbox" name="progress" class="progress">
-                <p class="task-description">
-                    tema de casa
+                <input type="checkbox" 
+                name="progress" 
+                class="progress">
+                <p class="task-description"
+                <?= $task['completed'] ? 'checked' : '' ?>
+                >
+                    <?= $task['description'] ?>
                 </p>
 
                 <div class="task-actions">
@@ -55,6 +77,7 @@ $sql = $;
                     </button>
                 </form>
             </div>
+            <?php endforeach ?> 
         </div>
     </div>
 

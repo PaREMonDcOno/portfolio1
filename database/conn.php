@@ -1,19 +1,16 @@
 <?php
-$servidor = '127.0.0.1';
-$usuario  = 'root';
-$senha    = '12345678';
-$banco    = 'to_do';
-$port     = 3306;
-
-$dsn = "mysql:host=$servidor;port=$port;dbname=$banco;charset=utf8mb4";
+$hostname = 'localhost';
+$database = 'to_do';  // Corrigido
+$username = 'postgres';
+$password = '12345678';
 
 try {
-  $pdo = new PDO($dsn, $usuario, $senha, [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES   => false,
-  ]);
+    // Corrigido o nome da variável
+    $pdo = new PDO("pgsql:host=$hostname;dbname=$database", $username, $password); 
+    // Definindo o modo de erro para exceção
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Conexão bem-sucedida!";
 } catch (PDOException $e) {
-  http_response_code(500);
-  die('Erro ao conectar no banco.');
+    echo "ERRO: " . $e->getMessage();
 }
+?>
