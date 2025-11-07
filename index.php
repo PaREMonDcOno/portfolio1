@@ -7,7 +7,7 @@ if ($pdo) {
     
     try {
         // Executa a consulta
-        $sql = $pdo->query("SELECT * FROM tbtask");
+        $sql = $pdo->query("SELECT * FROM tbtask ORDER BY id ASC");
 
         // Verifica se a consulta retornou resultados
         if ($sql->rowCount() > 0) {
@@ -51,7 +51,7 @@ if ($pdo) {
         <div id="tasks">
             <?php foreach($tasks as $task):  ?>
             <div class="task">
-             <input type="checkbox" name="progress" class="progress" <?= $task['completed'] ? 'checked' : '' ?>>
+             <input type="checkbox" name="progress" class="progress <?= $task['completed'] ? 'done' : '' ?>" <?= $task['completed'] ? 'checked' : '' ?>>
                 <p class="task-description">
                     <?= $task['description'] ?>
                 </p>
@@ -68,8 +68,9 @@ if ($pdo) {
                     </a>
                 </div>
 
-                <form action="" class="to-do-form edit-task hidden">
-                    <input type="text" name="description" placeholder="edit your task here">
+                <form action="actions/update.php" method="POST" class="to-do-form edit-task hidden">
+                    <input type="text" class="hidden" name="id" value="<?= $task['id'] ?>">
+                    <input type="text" name="description" placeholder="edit your task here" value="<?= $task['description'] ?>">
                     <button type="submit" class="form-button confirm-button">
                         <i class="fa-solid fa-check"></i>
                     </button>
