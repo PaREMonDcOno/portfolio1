@@ -14,4 +14,26 @@ $(document).ready(function () {
             $(this).removeClass('done');
         }
     });
+    $('.progress').on('change',function() {
+        const id = $(this).data('task-id');
+        const completed = $(this).is(":checked") ? 'true' : 'false';
+
+        $.ajax({
+            url: '../../actions/update.progress.php',
+            method: 'POST',
+            data: {id: id,completed},
+            dataType: 'json',
+            succes: function(response) {
+                if(response.succes) {
+
+                } else {
+                    alert('Erro ao Editar a tarefa');
+                }
+            },
+            error: function() {
+                alert('Ocorreu um erro');
+            }
+            
+        });
+    });
 });

@@ -51,7 +51,7 @@ if ($pdo) {
         <div id="tasks">
             <?php foreach($tasks as $task):  ?>
             <div class="task">
-             <input type="checkbox" name="progress" class="progress <?= $task['completed'] ? 'done' : '' ?>" <?= $task['completed'] ? 'checked' : '' ?>>
+             <input type="checkbox" name="progress" class="progress" data-task-id="<?= $task['id'] ?>"  <?= $task['completed'] ? 'done' : '' ?>" <?= $task['completed'] ? 'checked' : '' ?>>
                 <p class="task-description">
                     <?= $task['description'] ?>
                 </p>
